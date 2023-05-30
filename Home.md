@@ -2,7 +2,6 @@
 ## Hello World
 
 *hello world
-
 ``````
 package helloworld;
 
@@ -87,7 +86,6 @@ public class GuGudan {
 why? = 맨앞의 것부터 먼저 처리하기 때문
 
 *while문과의 혼용
-
 `````` 
     	 int b=2;
        			 while(b<10)
