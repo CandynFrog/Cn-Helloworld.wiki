@@ -1,18 +1,7 @@
-## 제목
 
-*리스트 1
+## 학습
 
-``````
-package helloworld;
-
-public class helloworld {
-public static void main(String[] args) {
-	System.out.println("hi world");
-}
-}
-``````
-
-*리스트 2
+*hello world
 
 ``````
 package helloworld;
@@ -24,14 +13,18 @@ public static void main(String[] args) {
 }
 ``````
 
->인용
+*구구단
 
+while의 경우
 ``````
-package helloworld;
+int i=1;
+while(i<10) {
+System.out.println(num*i);
+i = i+1; }
+``````
 
-public class helloworld {
-public static void main(String[] args) {
-	System.out.println("hi world");
-}
-}
+for의 경우
+``````
+for(int i=1; i<10; i++)
+System.out.print(num*i);
 ``````
