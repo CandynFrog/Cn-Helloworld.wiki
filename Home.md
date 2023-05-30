@@ -83,6 +83,7 @@ public class GuGudan {
      
  반복2=1x2 1x3 1x4...
        2x2 2x3 2x4...
+
 why? = 맨앞의 것부터 먼저 처리하기 때문
 
 *while문과의 혼용
