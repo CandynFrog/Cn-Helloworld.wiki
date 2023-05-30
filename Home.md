@@ -101,3 +101,54 @@ why? = 맨앞의 것부터 먼저 처리하기 때문
 <br>1x2 2x2 3x2 4x2...9x2까지 가고
 <br>1x3 2x3 3x3 4x3...9x3이런식으로 처리됨
 <br>괄호안의 것이 우선시 되는것
+
+*메소드를 이용한 처리
+``````
+	public static int[] calculate(int times) {
+		 int[] result = new int[9];
+	        for (int i = 0; i < result.length; i++) {
+	        	result[i]=times*(i+1);
+	        }
+	        return result;
+	    }
+	    public static void print(int[] result) {
+	        for(int i = 0; i < result.length; i++) {
+	        	 System.out.println(result[i]);
+	        }
+	    }
+	   	    public static void main(String[] args) {
+	   	        for (int j = 2; j < 10; j++) {
+	            int[] result = calculate(j);
+	            		print(result);
+	   	    }
+} 	    
+`````` 
+
+*과제1
+`````` 
+public static void main(String[] args)
+{
+	 System.out.println("몇단까지 출력할까요? : ");
+  Scanner scanner = new Scanner(System.in);
+  int number = scanner.nextInt();
+  for(int a=2; a<=number; a++)
+  for(int b=1; b<10;b++)
+	 System.out.println(a*b);
+}
+`````` 
+
+*과제2
+`````` 
+public static void main(String[] args)
+{
+	System.out.println("몇단까지 출력할까요? : ");
+	Scanner scanner = new Scanner(System.in);
+	String inputValue = scanner.nextLine();
+	String[] splitedValue = inputValue.split(",");
+	int first = Integer.parseInt(splitedValue[0]);
+	int second = Integer.parseInt(splitedValue[1]);
+	for(int a=2; a<=first; a++)
+		for(int b=1; b<second;b++)
+			System.out.println(a*b);
+}
+`````` 
