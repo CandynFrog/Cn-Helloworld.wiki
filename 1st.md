@@ -1,5 +1,5 @@
 
-## Hello World
+# Hello World
 
 *hello world
 ``````
@@ -12,7 +12,7 @@ public static void main(String[] args) {
 }
 ``````
 
-##구구단
+# 구구단
 
 *while의 경우
 ``````
