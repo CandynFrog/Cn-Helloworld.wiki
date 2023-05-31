@@ -80,80 +80,87 @@ public class ent {
 
 *제대로 된 원하는 년, 원하는 달의 달력 뽑기 구현
 ``````
+
+import java.util.Calendar;
+import java.util.Scanner;
+
+public class Calander {
 	public static void main(String[] args)
 	{
-		Scanner sc = new Scanner(System.in);
-		String PROMPT="cal> ";
-		boolean booTrue = true;
-		Calendar cal = Calendar.getInstance();
-			System.out.println("년도를 입력하세요");
-			System.out.print(PROMPT);
-		while(!sc.hasNextInt())
 		{
-			sc.next();
-			System.out.println("제대로 된 연도를 입력해주세요\n");
-			System.out.print(PROMPT);
-		}
-		int a = sc.nextInt();
-		System.out.println("반복 횟수를 입력하세요");
-		System.out.print(PROMPT);
-		while(!sc.hasNextInt())
-		{
-			sc.next();
-			System.out.println("제대로 된 숫자를 입력해주세요\n");
-			System.out.print(PROMPT);
-				}
-		int w = sc.nextInt();
-		for(int p=0; p<w; p++)
-		while(booTrue)
-		{
-		System.out.println("원하는 달을 입력하세요");
-		System.out.print(PROMPT);
-		while(!sc.hasNextInt())
-		{
-			sc.next();
-			System.out.println("제대로 된 달을 입력해주세요\n");
-			System.out.print(PROMPT);
-		}
-			int b = sc.nextInt();
-		    if(b<13&b>=1)
-	{
-	cal.set(a, b-1, 1);
-	int c = cal.getActualMaximum(Calendar.DAY_OF_MONTH); 
-	int d = cal.get(Calendar.DAY_OF_WEEK);
-    {
-  System.out.println("--------" +a+ "년" +b+ "월-------");
-  System.out.println(" 일  월  화  수   목  금  토");
-  for(int x=1; x<=c; x++)
-  {
-		if(x==1) {
-			for(int j=1; j<d; j++) {
-				System.out.print("    ");
-			}
-		}
-		if(x<10) { 
-			System.out.print(" ");
-		}
-		System.out.print(" "+x+" ");
-		if(d%7==0) { 
-			System.out.println();
-		}
-		d++;
-  }
-  System.out.printf("%n");
-  System.out.printf("-----------------------%n");
-    }
-	break;
-	}
-		    else
+			Scanner sc = new Scanner(System.in); //스캐너 준비
+			String PROMPT="cal> "; //프롬프트 설정
+			boolean booTrue = true; //반복문 준비
+			Calendar cal = Calendar.getInstance(); //달력 준비
+				System.out.println("년도를 입력하세요"); //연도 묻기
+				System.out.print(PROMPT); //정해진 프롬프트 문구 출력
+			while(sc.hasNextInt()) //정수 아닐시 반복하게 함
 			{
-				System.out.println("제대로 된 달을 입력해주세요\n");
-				System.out.print(PROMPT);
-				continue;
-		}
+				sc.next(); //입력값 설정 x
+				System.out.println("제대로 된 연도를 입력해주세요\n"); //정수 입력해달라고 말하기
+				System.out.print(PROMPT); //프롬프트 출력
 			}
-		sc.close();
-		System.out.println("End");
-}
+			int a = sc.nextInt(); //정수 받을시 a값 설정
+			System.out.println("반복 횟수를 입력하세요"); //반복횟수 묻기
+			System.out.print(PROMPT); //정해진 프롬프트 문구 출력
+			while(sc.hasNextInt()) //정수 아닐시 반복하게 함
+			{
+				sc.next(); //입력값 설정x
+				System.out.println("제대로 된 숫자를 입력해주세요\n"); //정수 입력해달라고 말하기
+				System.out.print(PROMPT); //프롬프트 문구 출력
+					}
+			int w = sc.nextInt(); //정수일시 w에 반복횟수 저장
+			for(int p=0; p<w; p++) //w값만큼 반복 횟수 설정
+			while(booTrue) //반복문 준비(continue와 break에 쓰는 용도)
+			{
+			System.out.println("원하는 달을 입력하세요"); //원하는 달 묻기
+			System.out.print(PROMPT); //프롬프트 문구 출력
+			while(sc.hasNextInt()) //정수가 아닐시 반복하게 함
+			{
+				sc.next(); //입력값 설정x
+				System.out.println("제대로 된 달을 입력해주세요\n"); //정수 입력해달라고 말하기
+				System.out.print(PROMPT); //프롬프트 문구 출력
+			}
+				int b = sc.nextInt(); //정수일시 b에 값 저장
+			    if(b<13&b>=1) //b값이 1이상, 13미만인 조건하에 발동
+		{
+		cal.set(a, b-1, 1); //달력의 년, 월, 일을 각각 a, b-1(월은 -1해야 제대로 나옴), 1일에 맞춤
+		int c = cal.getActualMaximum(Calendar.DAY_OF_MONTH); //달력의 마지막날을 c라는 값으로 설정
+		int d = cal.get(Calendar.DAY_OF_WEEK); //달력의 하루하루를 d라는 값으로 설정
+	    {
+	  System.out.println("--------" +a+ "년" +b+ "월-------"); //달력 상단부
+	  System.out.println(" 일  월  화  수   목  금  토"); //달력 요일부
+	  for(int x=1; x<=c; x++) //x값 반복 출력으로 달력구현 준비
+	  {
+			if(x==1) { 
+				for(int j=1; j<d; j++) {
+					System.out.print("    ");
+				}
+			} //x값이 없는 자리(해당월에 날짜가 없는 자리)는 공백 처리함
+			if(x<10) { 
+				System.out.print(" ");
+			}
+			System.out.print(" "+x+" "); //x값(그날 날짜)가 한자리수일경우 띄어쓰기를 한칸 추가함
+			if(d%7==0) { 
+				System.out.println();
+			} //x값(날짜)를 7일 간격으로 끊어서 출력하도록 함
+			d++;
+	  }
+	  System.out.printf("%n"); //달력 마지막달과 마지막 단이 겹치지 않게 하기 위한 장치 
+	  System.out.printf("-----------------------%n"); //달력의 마지막단
+	    }
+		break; //반복종료
+		}
+			    else //b값(달)이 정수면서 1~12까지의 숫자가 아닐경우
+				{
+					System.out.println("1~12사이의 숫자를 입력해주세요\n"); //재응답 요구
+					System.out.print(PROMPT); //프롬프트 출력
+					continue; //반복
+			}
+				}
+			sc.close(); //스캐너종료
+			System.out.println("End"); //종료문구 출력
+	}
+	}
 }
 ``````
