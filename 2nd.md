@@ -80,7 +80,6 @@ public class ent {
 
 *제대로 된 원하는 년, 원하는 달의 달력 뽑기 구현
 ``````
-
 import java.util.Calendar;
 import java.util.Scanner;
 
@@ -94,7 +93,7 @@ public class Calander {
 			Calendar cal = Calendar.getInstance(); //달력 준비
 				System.out.println("년도를 입력하세요"); //연도 묻기
 				System.out.print(PROMPT); //정해진 프롬프트 문구 출력
-			while(sc.hasNextInt()) //정수 아닐시 반복하게 함
+			while(!sc.hasNextInt()) //정수 아닐시 반복하게 함
 			{
 				sc.next(); //입력값 설정 x
 				System.out.println("제대로 된 연도를 입력해주세요\n"); //정수 입력해달라고 말하기
@@ -103,7 +102,7 @@ public class Calander {
 			int a = sc.nextInt(); //정수 받을시 a값 설정
 			System.out.println("반복 횟수를 입력하세요"); //반복횟수 묻기
 			System.out.print(PROMPT); //정해진 프롬프트 문구 출력
-			while(sc.hasNextInt()) //정수 아닐시 반복하게 함
+			while(!sc.hasNextInt()) //정수 아닐시 반복하게 함
 			{
 				sc.next(); //입력값 설정x
 				System.out.println("제대로 된 숫자를 입력해주세요\n"); //정수 입력해달라고 말하기
@@ -115,7 +114,7 @@ public class Calander {
 			{
 			System.out.println("원하는 달을 입력하세요"); //원하는 달 묻기
 			System.out.print(PROMPT); //프롬프트 문구 출력
-			while(sc.hasNextInt()) //정수가 아닐시 반복하게 함
+			while(!sc.hasNextInt()) //정수가 아닐시 반복하게 함
 			{
 				sc.next(); //입력값 설정x
 				System.out.println("제대로 된 달을 입력해주세요\n"); //정수 입력해달라고 말하기
@@ -143,9 +142,9 @@ public class Calander {
 			System.out.print(" "+x+" "); //x값(그날 날짜)가 한자리수일경우 띄어쓰기를 한칸 추가함
 			if(d%7==0) { 
 				System.out.println();
-			} //x값(날짜)를 7일 간격으로 끊어서 출력하도록 함
-			d++;
-	  }
+			} 
+		    d++; //x값(날짜)를 7일 간격으로 끊어서 출력하도록 함
+				  }
 	  System.out.printf("%n"); //달력 마지막달과 마지막 단이 겹치지 않게 하기 위한 장치 
 	  System.out.printf("-----------------------%n"); //달력의 마지막단
 	    }
