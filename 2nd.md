@@ -401,8 +401,8 @@ public class Ptccl {
 			{
 				if(t==5)// 종료버튼
 				{
-					System.out.println("프로그램을 종료합니다"); //재응답 요구
-						break;	
+					System.out.println("프로그램을 종료합니다"); 
+						break;	//반복 종료=프로그램 종료
 				}
 			System.out.println("+----------------------+");
 			System.out.println("| 1. 일정 등록");
