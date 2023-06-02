@@ -167,7 +167,6 @@ public class Calander {
 *단일 일정 저장기능과 간단한 ui가 있는 캘린더의 구현
 
 ``````
-package helloworld;
 
 import java.util.Calendar;
 import java.util.Scanner;
@@ -199,12 +198,8 @@ public class Calander {
 				System.out.print(PROMPT); //프롬프트 문구 출력
 					}
 			int t = sc.nextInt(); //스위치 작동값
-			if(t>=1&t<=4)
-			{
-				switch(t) //작동 스위치
+				if(t==1)
 				{
-				case 1:
-				{ 
 					boolean boo = true; //반복문 준비
 					while(boo) //반복문 준비(continue와 break에 쓰는 용도)
 					{
@@ -234,9 +229,9 @@ public class Calander {
 					}
 										}
 					System.out.println("일정이 등록되었습니다");
-					break;
+					continue;
 													}
-				case 2 :
+                if(t==2)
 				{ 
 					boolean coo = true; //반복문 준비
 					while(coo) //반복문 준비(continue와 break에 쓰는 용도)
@@ -262,9 +257,9 @@ public class Calander {
 						break; //반복
 					}
 					}
-					break; 
+					continue;
 								}
-				case 3:
+               if(t==3)
 				{ 
 					boolean booTrue = true; //반복문 준비
 					Calendar cal = Calendar.getInstance(); //달력 준비
@@ -326,7 +321,7 @@ public class Calander {
 				}
 			continue;
 								}
-				case 4 :
+				if(t==4)
 				{ 
 					boolean doo = true; //메인화면 복귀용 반복문 준비
 					while(doo) //메인화면 복귀용 반복문
@@ -352,8 +347,7 @@ public class Calander {
 					}
 					if(l==2) //도움말2 출력
 					{
-						System.out.println("한글 또는 영어외 다른 언어로 일정을 등록해 발생한 문제일수 있습니다");
-						System.out.println("본 프로그램은 영어로만 일정을 저장할수 있음을 알려드립니다");
+						System.out.println("지원하지 않는 문자를 입력해 발생한 문제일수 있습니다");
 						continue;
 					}
 					if(l==3) //메인화면으로 돌아가기
@@ -366,25 +360,23 @@ public class Calander {
 						continue;
 					}
 					}
-					break;
+					continue;
 								}
+				if(t==5)
+				{
+					System.out.println("프로그램을 종료합니다"); //재응답 요구
+						break;	
+				}
+				else
+				{
+					System.out.println("1~5사이의 숫자를 입력해주세요\n"); //재응답 요구
+					System.out.print(PROMPT); //프롬프트 출력
+					
+					continue; //반복
+				}
 		}
-			}
-			if(t==5)
-			{
-				System.out.println("프로그램을 종료합니다"); //재응답 요구
-					break;	
-			}
-			else
-			{
-				System.out.println("1~5사이의 숫자를 입력해주세요\n"); //재응답 요구
-				System.out.print(PROMPT); //프롬프트 출력
-				
-				continue; //반복
-			}
-	}
 			sc.close(); //스캐너종료
 	}
-}
+	}
 }
 ``````
